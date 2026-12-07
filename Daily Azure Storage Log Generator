@@ -1,0 +1,24 @@
+on:
+  schedule:
+    - cron: "0 4 * * *" # Runs daily at 04:00 UTC (09:30 AM IST)
+  workflow_dispatch:    # Lets you trigger a test run manually anytime
+
+jobs:
+  generate-logs:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install azure-storage-blob fastavro
+
+      - name: Generate and upload 15 logs for all 5 types
+        env:
+          AZURE_STORAGE_CONNECTION_STRING: ${{ secrets.AZURE_STORAGE_CONNECTION_STRING }}
+        run: python generate_azure_storage_logs.py
