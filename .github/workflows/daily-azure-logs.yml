@@ -1,6 +1,6 @@
 on:
   schedule:
-    - cron: "0 4 * * *" # Runs daily at 04:00 UTC (09:30 AM IST)
+   - cron: "30 7 * * *" # Runs daily at 04:00 UTC (09:30 AM IST)
   workflow_dispatch:    # Lets you trigger a test run manually anytime
 
 jobs:
